@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: #ffe6f2;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    max-width: 380px;
+    margin: 40px auto;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    position: relative;
+    z-index: 2;
+  }
+
+  img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 15px;
+  }
+
+  h1 {
+    color: #b30059;
+    margin: 10px 0;
+  }
+
+  #name {
+    font-size: 1.8rem;
+    color: #ff4d94;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  p {
+    color: #b30059;
+    margin: 6px 0;
+  }
+
+  button {
+    margin-top: 15px;
+    padding: 14px 24px;
+    font-size: 18px;
+    background: #ff80bf;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+  }
+
+  .heart {
+    position: fixed;
+    width: 14px;
+    height: 14px;
+    background: #ff4d94;
+    transform: rotate(45deg);
+    border-radius: 3px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .heart::before,
+  .heart::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: #ff4d94;
+    border-radius: 50%;
+  }
+
+  .heart::before {
+    top: -7px;
+    left: 0;
+  }
+
+  .heart::after {
+    left: 7px;
+    top: 0;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <img src="https://i.imgur.com/kje4f18.jpeg" alt="Us">
+  <h1>Hii</h1>
+  <div id="name">Alicia 💖</div>
+  <p>Bhbk kteer 😍</p>
+  <p>Inshallah I get many more years to ask you to be my Valentine 💌</p>
+  <p>Bhbkkk 😄</p>
+  <button id="playMusic">Say Yes ❤️</button>
+</div>
+
+<audio id="audio" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const audio = document.getElementById("audio");
+  document.getElementById("playMusic").addEventListener("click", () => {
+    audio.play();
+  });
+
+  const hearts = [];
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    document.body.appendChild(heart);
+
+    hearts.push({
+      el: heart,
+      x: Math.random() * window.innerWidth,
+      y: window.innerHeight + Math.random() * 100,
+      speed: 0.6 + Math.random() * 1.2,
+      drift: (Math.random() - 0.5) * 1.5
+    });
+  }
+
+  for (let i = 0; i < 50; i++) {
+    createHeart();
+  }
+
+  function animate() {
+    hearts.forEach(h => {
+      h.y -= h.speed;
+      h.x += h.drift;
+
+      if (h.y < -20) {
+        h.y = window.innerHeight + Math.random() * 50;
+        h.x = Math.random() * window.innerWidth;
+      }
+
+      h.el.style.left = h.x + "px";
+      h.el.style.top = h.y + "px";
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+</script>
+
+</body>
+</html>
